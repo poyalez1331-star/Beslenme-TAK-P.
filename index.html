@@ -1,0 +1,420 @@
+<p>&lt;!DOCTYPE html&gt;</p>
+<p>&lt;html lang="tr"&gt;</p>
+<p>&lt;head&gt;</p>
+<p>&lt;meta charset="UTF-8"&gt;</p>
+<p>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"&gt;</p>
+<p>&lt;title&gt;NutriLog — Beslenme Takip&lt;/title&gt;</p>
+<p>&lt;link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"&gt;</p>
+<p>&lt;style&gt;</p>
+<p>&nbsp; :root {</p>
+<p>&nbsp; &nbsp; --bg: #0F172A;</p>
+<p>&nbsp; &nbsp; --surface: #1E293B;</p>
+<p>&nbsp; &nbsp; --card: #FAFAF8;</p>
+<p>&nbsp; &nbsp; --card-alt: #F1F5F9;</p>
+<p>&nbsp; &nbsp; --green: #22C55E;</p>
+<p>&nbsp; &nbsp; --green-dark: #16A34A;</p>
+<p>&nbsp; &nbsp; --blue: #38BDF8;</p>
+<p>&nbsp; &nbsp; --blue-dark: #0284C7;</p>
+<p>&nbsp; &nbsp; --gold: #F59E0B;</p>
+<p>&nbsp; &nbsp; --text-dark: #0F172A;</p>
+<p>&nbsp; &nbsp; --text-mid: #475569;</p>
+<p>&nbsp; &nbsp; --text-light: #94A3B8;</p>
+<p>&nbsp; &nbsp; --border: #E2E8F0;</p>
+<p>&nbsp; &nbsp; --radius: 18px;</p>
+<p>&nbsp; &nbsp; --radius-sm: 10px;</p>
+<p>&nbsp; &nbsp; /* Performans renkleri */</p>
+<p>&nbsp; &nbsp; --perf-red: #EF4444;</p>
+<p>&nbsp; &nbsp; --perf-orange: #F97316;</p>
+<p>&nbsp; &nbsp; --perf-green: #22C55E;</p>
+<p>&nbsp; &nbsp; --perf-blue-light: #38BDF8;</p>
+<p>&nbsp; &nbsp; --perf-blue-dark: #1D4ED8;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }</p>
+<p>&nbsp; body {</p>
+<p>&nbsp; &nbsp; font-family: 'Inter', sans-serif;</p>
+<p>&nbsp; &nbsp; background: var(--bg);</p>
+<p>&nbsp; &nbsp; color: var(--text-dark);</p>
+<p>&nbsp; &nbsp; min-height: 100vh;</p>
+<p>&nbsp; &nbsp; padding: 16px;</p>
+<p>&nbsp; &nbsp; -webkit-user-select: none; /* Mobil uygulama hissi için metin seçmeyi kapatır */</p>
+<p>&nbsp; &nbsp; user-select: none;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; /* ─── AUTH &amp; ONBOARDING SCREEN ─── */</p>
+<p>&nbsp; .onboarding-wrap {</p>
+<p>&nbsp; &nbsp; min-height: 100vh;</p>
+<p>&nbsp; &nbsp; display: flex;</p>
+<p>&nbsp; &nbsp; align-items: center;</p>
+<p>&nbsp; &nbsp; justify-content: center;</p>
+<p>&nbsp; &nbsp; position: fixed;</p>
+<p>&nbsp; &nbsp; inset: 0;</p>
+<p>&nbsp; &nbsp; background: var(--bg);</p>
+<p>&nbsp; &nbsp; z-index: 100;</p>
+<p>&nbsp; &nbsp; padding: 16px;</p>
+<p>&nbsp; &nbsp; overflow-y: auto;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; .onboarding-card {</p>
+<p>&nbsp; &nbsp; background: var(--card);</p>
+<p>&nbsp; &nbsp; border-radius: 28px;</p>
+<p>&nbsp; &nbsp; padding: 40px 32px;</p>
+<p>&nbsp; &nbsp; width: 100%;</p>
+<p>&nbsp; &nbsp; max-width: 440px;</p>
+<p>&nbsp; &nbsp; text-align: center;</p>
+<p>&nbsp; &nbsp; box-shadow: 0 40px 80px rgba(0,0,0,0.4);</p>
+<p>&nbsp; &nbsp; position: relative;</p>
+<p>&nbsp; &nbsp; overflow: hidden;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; .onboarding-card::before {</p>
+<p>&nbsp; &nbsp; content: '';</p>
+<p>&nbsp; &nbsp; position: absolute;</p>
+<p>&nbsp; &nbsp; top: -60px; right: -60px;</p>
+<p>&nbsp; &nbsp; width: 200px; height: 200px;</p>
+<p>&nbsp; &nbsp; background: radial-gradient(circle, rgba(34,197,94,0.15) 0%, transparent 70%);</p>
+<p>&nbsp; &nbsp; border-radius: 50%;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; .step { display: none; }</p>
+<p>&nbsp; .step.active { display: block; animation: fadeUp 0.45s ease; }</p>
+<p>&nbsp; .onboarding-emoji { font-size: 52px; margin-bottom: 16px; display: block; }</p>
+<p>&nbsp; .onboarding-title {</p>
+<p>&nbsp; &nbsp; font-family: 'Playfair Display', serif;</p>
+<p>&nbsp; &nbsp; font-size: 26px;</p>
+<p>&nbsp; &nbsp; color: var(--text-dark);</p>
+<p>&nbsp; &nbsp; margin-bottom: 10px;</p>
+<p>&nbsp; &nbsp; line-height: 1.2;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; .onboarding-sub { color: var(--text-mid); font-size: 14px; margin-bottom: 24px; }</p>
+<p>&nbsp; .ob-input {</p>
+<p>&nbsp; &nbsp; width: 100%;</p>
+<p>&nbsp; &nbsp; padding: 14px 20px;</p>
+<p>&nbsp; &nbsp; border: 2px solid var(--border);</p>
+<p>&nbsp; &nbsp; border-radius: 50px;</p>
+<p>&nbsp; &nbsp; font-size: 15px;</p>
+<p>&nbsp; &nbsp; font-family: 'Inter', sans-serif;</p>
+<p>&nbsp; &nbsp; color: var(--text-dark);</p>
+<p>&nbsp; &nbsp; background: white;</p>
+<p>&nbsp; &nbsp; outline: none;</p>
+<p>&nbsp; &nbsp; transition: border-color 0.25s;</p>
+<p>&nbsp; &nbsp; margin-bottom: 16px;</p>
+<p>&nbsp; &nbsp; text-align: center;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; .ob-input:focus { border-color: var(--green); }</p>
+<p>&nbsp; .ob-btn {</p>
+<p>&nbsp; &nbsp; display: inline-flex;</p>
+<p>&nbsp; &nbsp; align-items: center;</p>
+<p>&nbsp; &nbsp; justify-content: center;</p>
+<p>&nbsp; &nbsp; gap: 8px;</p>
+<p>&nbsp; &nbsp; width: 100%;</p>
+<p>&nbsp; &nbsp; padding: 14px;</p>
+<p>&nbsp; &nbsp; border: none;</p>
+<p>&nbsp; &nbsp; border-radius: 50px;</p>
+<p>&nbsp; &nbsp; font-size: 15px;</p>
+<p>&nbsp; &nbsp; font-weight: 600;</p>
+<p>&nbsp; &nbsp; font-family: 'Inter', sans-serif;</p>
+<p>&nbsp; &nbsp; cursor: pointer;</p>
+<p>&nbsp; &nbsp; transition: all 0.2s;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; .ob-btn-green { background: var(--green); color: white; }</p>
+<p>&nbsp; .ob-btn-green:hover { background: var(--green-dark); }</p>
+<p>&nbsp; .ob-btn-secondary { background: transparent; color: var(--text-mid); font-size: 13px; margin-top: 10px; text-decoration: underline; }</p>
+<p>&nbsp; /* ─── MAIN APP ─── */</p>
+<p>&nbsp; #main-app {</p>
+<p>&nbsp; &nbsp; display: none;</p>
+<p>&nbsp; &nbsp; max-width: 1280px;</p>
+<p>&nbsp; &nbsp; margin: 0 auto;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; #main-app.visible { display: block; animation: fadeUp 0.5s ease; }</p>
+<p>&nbsp; /* Top Bar */</p>
+<p>&nbsp; .top-bar {</p>
+<p>&nbsp; &nbsp; display: flex;</p>
+<p>&nbsp; &nbsp; align-items: center;</p>
+<p>&nbsp; &nbsp; justify-content: space-between;</p>
+<p>&nbsp; &nbsp; margin-bottom: 20px;</p>
+<p>&nbsp; &nbsp; gap: 12px;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; .logo {</p>
+<p>&nbsp; &nbsp; font-family: 'Playfair Display', serif;</p>
+<p>&nbsp; &nbsp; font-size: 24px;</p>
+<p>&nbsp; &nbsp; color: white;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; .logo span { color: var(--green); }</p>
+<p>&nbsp; .top-actions { display: flex; gap: 8px; align-items: center; }</p>
+<p>&nbsp; .user-badge {</p>
+<p>&nbsp; &nbsp; background: rgba(255,255,255,0.08);</p>
+<p>&nbsp; &nbsp; border: 1px solid rgba(255,255,255,0.12);</p>
+<p>&nbsp; &nbsp; border-radius: 50px;</p>
+<p>&nbsp; &nbsp; padding: 6px 14px;</p>
+<p>&nbsp; &nbsp; color: rgba(255,255,255,0.85);</p>
+<p>&nbsp; &nbsp; font-size: 12px;</p>
+<p>&nbsp; &nbsp; font-weight: 500;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; .logout-btn {</p>
+<p>&nbsp; &nbsp; background: #EF4444;</p>
+<p>&nbsp; &nbsp; color: white;</p>
+<p>&nbsp; &nbsp; border: none;</p>
+<p>&nbsp; &nbsp; border-radius: 50px;</p>
+<p>&nbsp; &nbsp; padding: 6px 12px;</p>
+<p>&nbsp; &nbsp; font-size: 12px;</p>
+<p>&nbsp; &nbsp; font-weight: 600;</p>
+<p>&nbsp; &nbsp; cursor: pointer;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; /* Grid */</p>
+<p>&nbsp; .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 16px; }</p>
+<p>&nbsp; /* Cards */</p>
+<p>&nbsp; .card {</p>
+<p>&nbsp; &nbsp; background: var(--card);</p>
+<p>&nbsp; &nbsp; border-radius: var(--radius);</p>
+<p>&nbsp; &nbsp; padding: 20px;</p>
+<p>&nbsp; &nbsp; position: relative;</p>
+<p>&nbsp; &nbsp; overflow: hidden;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; .card-alt { background: var(--card-alt); }</p>
+<p>&nbsp; .card-title {</p>
+<p>&nbsp; &nbsp; font-family: 'Playfair Display', serif;</p>
+<p>&nbsp; &nbsp; font-size: 17px;</p>
+<p>&nbsp; &nbsp; color: var(--text-dark);</p>
+<p>&nbsp; &nbsp; margin-bottom: 16px;</p>
+<p>&nbsp; &nbsp; display: flex;</p>
+<p>&nbsp; &nbsp; align-items: center;</p>
+<p>&nbsp; &nbsp; gap: 8px;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; /* RINGS PROGRESS */</p>
+<p>&nbsp; .rings-row {</p>
+<p>&nbsp; &nbsp; display: flex;</p>
+<p>&nbsp; &nbsp; justify-content: space-around;</p>
+<p>&nbsp; &nbsp; align-items: center;</p>
+<p>&nbsp; &nbsp; margin-bottom: 16px;</p>
+<p>&nbsp; &nbsp; gap: 4px;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; .ring-wrap { text-align: center; }</p>
+<p>&nbsp; .ring-svg { width: 95px; height: 95px; transform: rotate(-90deg); }</p>
+<p>&nbsp; .ring-bg { fill: none; stroke: #E2E8F0; stroke-width: 10; }</p>
+<p>&nbsp; .ring-fill { fill: none; stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 0.5s ease; }</p>
+<p>&nbsp; .ring-cal { stroke: var(--green); }</p>
+<p>&nbsp; .ring-water { stroke: var(--blue); }</p>
+<p>&nbsp; .ring-pct { font-size: 18px; font-weight: 700; display: block; }</p>
+<p>&nbsp; .ring-pct.cal { color: var(--green); }</p>
+<p>&nbsp; .ring-pct.water { color: var(--blue); }</p>
+<p>&nbsp; .ring-name { font-size: 11px; font-weight: 600; color: var(--text-mid); text-transform: uppercase; }</p>
+<p>&nbsp; .ring-detail { font-size: 11px; color: var(--text-mid); margin-top: 2px; }</p>
+<p>&nbsp; /* Diary */</p>
+<p>&nbsp; .diary-box {</p>
+<p>&nbsp; &nbsp; background: white;</p>
+<p>&nbsp; &nbsp; border-radius: var(--radius-sm);</p>
+<p>&nbsp; &nbsp; border: 1px solid var(--border);</p>
+<p>&nbsp; &nbsp; max-height: 140px;</p>
+<p>&nbsp; &nbsp; overflow-y: auto;</p>
+<p>&nbsp; &nbsp; padding: 10px;</p>
+<p>&nbsp; &nbsp; margin-bottom: 14px;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; .diary-item {</p>
+<p>&nbsp; &nbsp; display: flex;</p>
+<p>&nbsp; &nbsp; justify-content: space-between;</p>
+<p>&nbsp; &nbsp; align-items: center;</p>
+<p>&nbsp; &nbsp; padding: 8px 0;</p>
+<p>&nbsp; &nbsp; border-bottom: 1px solid #F1F5F9;</p>
+<p>&nbsp; &nbsp; font-size: 13px;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; .diary-item:last-child { border-bottom: none; }</p>
+<p>&nbsp; .diary-item .food-name { color: var(--text-dark); font-weight: 500; }</p>
+<p>&nbsp; .diary-item .food-cal { color: var(--green); font-weight: 600; }</p>
+<p>&nbsp; .diary-item .water-tag { color: var(--blue); font-weight: 600; }</p>
+<p>&nbsp; .diary-empty { color: var(--text-light); font-size: 13px; font-style: italic; text-align: center; padding: 10px 0; }</p>
+<p>&nbsp; /* End day */</p>
+<p>&nbsp; .end-day-box {</p>
+<p>&nbsp; &nbsp; background: #FFF7ED;</p>
+<p>&nbsp; &nbsp; border: 1px solid #FED7AA;</p>
+<p>&nbsp; &nbsp; border-radius: var(--radius-sm);</p>
+<p>&nbsp; &nbsp; padding: 12px;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; .end-day-box label { font-size: 12px; font-weight: 600; color: #C2410C; display: block; margin-bottom: 6px; }</p>
+<p>&nbsp; .end-day-box input {</p>
+<p>&nbsp; &nbsp; width: 100%;</p>
+<p>&nbsp; &nbsp; padding: 10px 14px;</p>
+<p>&nbsp; &nbsp; border: 1.5px solid #FED7AA;</p>
+<p>&nbsp; &nbsp; border-radius: 50px;</p>
+<p>&nbsp; &nbsp; font-size: 13px;</p>
+<p>&nbsp; &nbsp; outline: none;</p>
+<p>&nbsp; &nbsp; margin-bottom: 10px;</p>
+<p>&nbsp; &nbsp; background: white;</p>
+<p>&nbsp; &nbsp; text-align: center;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; .end-day-btn {</p>
+<p>&nbsp; &nbsp; width: 100%;</p>
+<p>&nbsp; &nbsp; padding: 11px;</p>
+<p>&nbsp; &nbsp; background: #F97316;</p>
+<p>&nbsp; &nbsp; color: white;</p>
+<p>&nbsp; &nbsp; border: none;</p>
+<p>&nbsp; &nbsp; border-radius: 50px;</p>
+<p>&nbsp; &nbsp; font-size: 13px;</p>
+<p>&nbsp; &nbsp; font-weight: 600;</p>
+<p>&nbsp; &nbsp; cursor: pointer;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; /* FOOD PANEL */</p>
+<p>&nbsp; .search-box {</p>
+<p>&nbsp; &nbsp; width: 100%;</p>
+<p>&nbsp; &nbsp; padding: 10px 16px 10px 38px;</p>
+<p>&nbsp; &nbsp; border: 1.5px solid var(--border);</p>
+<p>&nbsp; &nbsp; border-radius: 50px;</p>
+<p>&nbsp; &nbsp; font-size: 13px;</p>
+<p>&nbsp; &nbsp; outline: none;</p>
+<p>&nbsp; &nbsp; background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.5'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") no-repeat 14px center;</p>
+<p>&nbsp; &nbsp; margin-bottom: 12px;</p>
+<p>&nbsp; &nbsp; color: var(--text-dark);</p>
+<p>&nbsp; }</p>
+<p>&nbsp; .add-food-section {</p>
+<p>&nbsp; &nbsp; background: #F0FDF4;</p>
+<p>&nbsp; &nbsp; border: 1px solid #BBF7D0;</p>
+<p>&nbsp; &nbsp; border-radius: var(--radius-sm);</p>
+<p>&nbsp; &nbsp; padding: 12px;</p>
+<p>&nbsp; &nbsp; margin-bottom: 12px;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; .add-food-section .af-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }</p>
+<p>&nbsp; .af-input, .af-select {</p>
+<p>&nbsp; &nbsp; width: 100%;</p>
+<p>&nbsp; &nbsp; padding: 8px 12px;</p>
+<p>&nbsp; &nbsp; border: 1.5px solid #BBF7D0;</p>
+<p>&nbsp; &nbsp; border-radius: 50px;</p>
+<p>&nbsp; &nbsp; font-size: 12px;</p>
+<p>&nbsp; &nbsp; outline: none;</p>
+<p>&nbsp; &nbsp; background: white;</p>
+<p>&nbsp; &nbsp; color: var(--text-dark);</p>
+<p>&nbsp; }</p>
+<p>&nbsp; .af-btn {</p>
+<p>&nbsp; &nbsp; width: 100%;</p>
+<p>&nbsp; &nbsp; padding: 10px;</p>
+<p>&nbsp; &nbsp; background: var(--green);</p>
+<p>&nbsp; &nbsp; color: white;</p>
+<p>&nbsp; &nbsp; border: none;</p>
+<p>&nbsp; &nbsp; border-radius: 50px;</p>
+<p>&nbsp; &nbsp; font-size: 12px;</p>
+<p>&nbsp; &nbsp; font-weight: 600;</p>
+<p>&nbsp; &nbsp; cursor: pointer;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; .food-list { max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }</p>
+<p>&nbsp; .food-item {</p>
+<p>&nbsp; &nbsp; display: flex;</p>
+<p>&nbsp; &nbsp; align-items: center;</p>
+<p>&nbsp; &nbsp; justify-content: space-between;</p>
+<p>&nbsp; &nbsp; background: white;</p>
+<p>&nbsp; &nbsp; border: 1px solid var(--border);</p>
+<p>&nbsp; &nbsp; border-radius: var(--radius-sm);</p>
+<p>&nbsp; &nbsp; padding: 10px 12px;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; .food-info .food-name { font-size: 13px; font-weight: 600; }</p>
+<p>&nbsp; .food-info .food-meta { font-size: 11px; color: var(--text-mid); }</p>
+<p>&nbsp; .food-badge { display: inline-block; padding: 2px 6px; border-radius: 20px; font-size: 9px; font-weight: 700; margin-top: 3px; }</p>
+<p>&nbsp; .badge-solid { background: #DCFCE7; color: #15803D; }</p>
+<p>&nbsp; .badge-water { background: #DBEAFE; color: #1D4ED8; }</p>
+<p>&nbsp; .add-btn {</p>
+<p>&nbsp; &nbsp; padding: 6px 14px;</p>
+<p>&nbsp; &nbsp; background: var(--green);</p>
+<p>&nbsp; &nbsp; color: white;</p>
+<p>&nbsp; &nbsp; border: none;</p>
+<p>&nbsp; &nbsp; border-radius: 50px;</p>
+<p>&nbsp; &nbsp; font-size: 12px;</p>
+<p>&nbsp; &nbsp; font-weight: 600;</p>
+<p>&nbsp; &nbsp; cursor: pointer;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; .add-btn-water { background: var(--blue); color: #0F172A; }</p>
+<p>&nbsp; /* BOTTOM BAR &amp; TABS */</p>
+<p>&nbsp; .bottom-bar { background: var(--card); border-radius: var(--radius); padding: 20px; margin-top: 16px; }</p>
+<p>&nbsp; .tabs { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }</p>
+<p>&nbsp; .tab-btn {</p>
+<p>&nbsp; &nbsp; width: 100%;</p>
+<p>&nbsp; &nbsp; padding: 10px;</p>
+<p>&nbsp; &nbsp; border: 2px solid var(--border);</p>
+<p>&nbsp; &nbsp; border-radius: 50px;</p>
+<p>&nbsp; &nbsp; background: white;</p>
+<p>&nbsp; &nbsp; font-size: 13px;</p>
+<p>&nbsp; &nbsp; font-weight: 600;</p>
+<p>&nbsp; &nbsp; color: var(--text-mid);</p>
+<p>&nbsp; &nbsp; cursor: pointer;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; .tab-btn.active { border-color: var(--green); background: #F0FDF4; color: var(--green-dark); }</p>
+<p>&nbsp; .tab-content { display: none; margin-top: 12px; }</p>
+<p>&nbsp; .tab-content.active { display: block; }</p>
+<p>&nbsp; /* History */</p>
+<p>&nbsp; .history-trigger {</p>
+<p>&nbsp; &nbsp; width: 100%;</p>
+<p>&nbsp; &nbsp; padding: 11px;</p>
+<p>&nbsp; &nbsp; background: #7C3AED;</p>
+<p>&nbsp; &nbsp; color: white;</p>
+<p>&nbsp; &nbsp; border: none;</p>
+<p>&nbsp; &nbsp; border-radius: 50px;</p>
+<p>&nbsp; &nbsp; font-size: 13px;</p>
+<p>&nbsp; &nbsp; font-weight: 600;</p>
+<p>&nbsp; &nbsp; cursor: pointer;</p>
+<p>&nbsp; &nbsp; margin-bottom: 10px;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; .history-search {</p>
+<p>&nbsp; &nbsp; width: 100%;</p>
+<p>&nbsp; &nbsp; padding: 10px 14px;</p>
+<p>&nbsp; &nbsp; border: 1.5px solid #DDD6FE;</p>
+<p>&nbsp; &nbsp; border-radius: 50px;</p>
+<p>&nbsp; &nbsp; font-size: 13px;</p>
+<p>&nbsp; &nbsp; outline: none;</p>
+<p>&nbsp; &nbsp; margin-bottom: 10px;</p>
+<p>&nbsp; &nbsp; background: white;</p>
+<p>&nbsp; &nbsp; text-align: center;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; .history-scroll { max-height: 180px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }</p>
+<p>&nbsp; .history-day {</p>
+<p>&nbsp; &nbsp; background: white;</p>
+<p>&nbsp; &nbsp; border: 1px solid var(--border);</p>
+<p>&nbsp; &nbsp; border-left: 4px solid #7C3AED;</p>
+<p>&nbsp; &nbsp; border-radius: var(--radius-sm);</p>
+<p>&nbsp; &nbsp; padding: 10px;</p>
+<p>&nbsp; &nbsp; font-size: 12px;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; .history-day .hd-date { font-weight: 700; margin-bottom: 4px; }</p>
+<p>&nbsp; .history-day .hd-stats { color: var(--text-mid); display: flex; gap: 12px; }</p>
+<p>&nbsp; /* Analysis */</p>
+<p>&nbsp; .analysis-dates { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 12px; }</p>
+<p>&nbsp; .date-group label { font-size: 11px; font-weight: 600; color: var(--text-mid); display: block; margin-bottom: 4px; }</p>
+<p>&nbsp; .date-input {</p>
+<p>&nbsp; &nbsp; width: 100%;</p>
+<p>&nbsp; &nbsp; padding: 10px;</p>
+<p>&nbsp; &nbsp; border: 1.5px solid var(--border);</p>
+<p>&nbsp; &nbsp; border-radius: 50px;</p>
+<p>&nbsp; &nbsp; font-size: 13px;</p>
+<p>&nbsp; &nbsp; background: white;</p>
+<p>&nbsp; &nbsp; text-align: center;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; .calc-btn {</p>
+<p>&nbsp; &nbsp; width: 100%;</p>
+<p>&nbsp; &nbsp; padding: 12px;</p>
+<p>&nbsp; &nbsp; background: linear-gradient(135deg, #F97316, #EAB308);</p>
+<p>&nbsp; &nbsp; color: white;</p>
+<p>&nbsp; &nbsp; border: none;</p>
+<p>&nbsp; &nbsp; border-radius: 50px;</p>
+<p>&nbsp; &nbsp; font-size: 13px;</p>
+<p>&nbsp; &nbsp; font-weight: 700;</p>
+<p>&nbsp; &nbsp; cursor: pointer;</p>
+<p>&nbsp; }</p>
+<p>&nbsp; /* PERFORMANCE CARDS */</p>
+<p>&nbsp; .perf-result { border-radius: var(--radius-sm); padding: 14px; margin-top: 12px; display: none; }</p>
+<p>&nbsp; .perf-result.visible { display: block; animation: fadeUp 0.4s ease; }</p>
+<p>&nbsp; .perf-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }</p>
+<p>&nbsp; .perf-icon { font-size: 28px; }</p>
+<p>&nbsp; .perf-title { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; }</p>
+<p>&nbsp; .perf-subtitle { font-size: 11px; margin-top: 2px; }</p>
+<p>&nbsp; .perf-stats { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 10px; }</p>
+<p>&nbsp; .perf-stat { background: rgba(255,255,255,0.25); border-radius: 8px; padding: 8px; text-align: center; }</p>
+<p>&nbsp; .perf-stat .sv { font-size: 18px; font-weight: 700; display: block; }</p>
+<p>&nbsp; .perf-stat .sk { font-size: 10px; opacity: 0.85; display: block; }</p>
+<p>&nbsp; .perf-warning { background: rgba(255,255,255,0.2); border-radius: 6px; padding: 8px; margin-top: 10px; font-size: 11px; border: 1px solid rgba(255,255,255,0.3); }</p>
+<p>&nbsp; .theme-red { background: linear-gradient(135deg, #DC2626, #B91C1C); color: white; }</p>
+<p>&nbsp; .theme-orange { background: linear-gradient(135deg, #EA580C, #D97706); color: white; }</p>
+<p>&nbsp; .theme-green { background: linear-gradient(135deg, #16A34A, #22C55E); color: white; }</p>
+<p>&nbsp; .theme-blue-light { background: linear-gradient(135deg, #0284C7, #38BDF8); color: white; }</p>
+<p>&nbsp; .theme-blue-dark { background: linear-gradient(135deg, #1E3A8A, #1D4ED8); color: white; }</p>
+<p>&nbsp; .error-box { background: #FEF2F2; border: 1px solid #FECACA; border-radius: 10px; padding: 10px; font-size: 12px; font-weight: 600; color: #DC2626; margin-top: 8px; display: none; }</p>
+<p>&nbsp; /* Animations &amp; Tablet/Desktop Layout Override for Hybrid */</p>
+<p>&nbsp; @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }</p>
+<p>&nbsp; @media (min-width: 640px) {</p>
+<p>&nbsp; &nbsp; body { padding: 24px; }</p>
+<p>&nbsp; &nbsp; .grid-2 { grid-template-columns: 1fr 1fr; }</p>
+<p>&nbsp; &nbsp; .tabs { flex-direction: row; }</p>
+<p>&nbsp; &nbsp; .analysis-dates { grid-template-columns: 1fr 1fr; }</p>
+<p>&nbsp; &nbsp; .perf-stats { grid-template-columns: 1fr 1fr 1fr; }</p>
+<p>&nbsp; }</p>
+<p>&lt;/st
